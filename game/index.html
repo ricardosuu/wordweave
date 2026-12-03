@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordweave — weave a chain of words</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-title">WORD<span>WEAVE</span></div>
+    <div class="hud-stat"><label>SCORE</label><b id="score">0</b></div>
+    <div class="hud-stat"><label>BEST WORD</label><b id="best">—</b></div>
+    <div class="hud-stat"><label>COMBO</label><b id="combo">×1</b></div>
+    <div class="hud-stat wide"><label>TIME</label><b id="time">2:00</b><div id="timebar"><i id="timefill"></i></div></div>
+    <button id="helpBtn" class="hud-btn" title="How to play">?</button>
+    <button id="soundBtn" class="hud-btn" title="Sound on/off">♪</button>
+  </header>
+
+  <main id="table">
+    <section id="boardWrap">
+      <div id="board" aria-label="Letter board"></div>
+      <div id="anchorNote">Next word must start on the glowing <span class="anchorDot"></span> anchor tile.</div>
+    </section>
+
+    <aside id="side">
+      <div id="trayWrap">
+        <label id="trayLabel">YOUR THREAD</label>
+        <div id="tray"><span id="trayWord" class="empty">trace letters on the board…</span></div>
+        <div id="trayPoints">worth <b id="trayValue">0</b> points</div>
+      </div>
+      <div id="message" role="status">Weave your first word — any 3+ letters.</div>
+      <div id="actions">
+        <button id="submitBtn" class="big">WEAVE IT ✓</button>
+        <button id="clearBtn">Clear</button>
+        <button id="reanchorBtn" title="Move the anchor to a fresh tile: −5 points, combo resets">Re-anchor −5</button>
+      </div>
+      <div id="foundWrap">
+        <label>WOVEN WORDS <span id="foundCount">0</span></label>
+        <ol id="found"></ol>
+      </div>
+    </aside>
+  </main>
+
+  <div id="titleOverlay" class="overlay">
+    <div class="panel">
+      <h1>WORD<span>WEAVE</span></h1>
+      <p class="tagline">Every word you spell begins where the last one ended.</p>
+      <div class="rules">
+        <div class="rule"><b>1 · TRACE</b><span>Drag or click neighbour letters to spell a word of 3 or more letters. Type letters on the keyboard to trace them, too.</span></div>
+        <div class="rule"><b>2 · CHAIN</b><span>Your word ends on one tile — that tile glows and becomes the <b>anchor</b>. Your next word <b>must start there</b>. The chain never breaks.</span></div>
+        <div class="rule"><b>3 · GROW</b><span>Every word in a row without a miss raises your combo. Gold <b>bloom tiles</b> are worth double. Stuck? Re-anchor for −5 points.</span></div>
+        <div class="rule"><b>4 · BEAT THE LOOM</b><span>Two minutes on the clock. Weave as many words as you can, chase the longest chain, and earn your weaver's title.</span></div>
+      </div>
+      <p class="controls">Mouse: drag or click tiles · Keyboard: type letters, Enter to weave, Backspace to undo, Esc to clear</p>
+      <button id="startBtn" class="big start">START WEAVING</button>
+      <p class="hint">Tip: long words and rare letters score more. A bloom tile doubles its letter.</p>
+    </div>
+  </div>
+
+  <div id="endOverlay" class="overlay hidden">
+    <div class="panel">
+      <h1 id="endTitle">TIME'S UP!</h1>
+      <p class="tagline" id="endRank">Word Weaver</p>
+      <div id="endStats"></div>
+      <p class="controls" id="endLine"></p>
+      <button id="againBtn" class="big start">WEAVE AGAIN</button>
+    </div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
